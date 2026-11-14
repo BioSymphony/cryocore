@@ -10,20 +10,19 @@ which analysis method works best on your data.
 
 ## Agent Prompt
 
-Give your agent this prompt and replace the bracketed text with your task.
+Give your agent the repository link, your question, and access to your data.
 
 ```text
-Use https://github.com/BioSymphony/cryocore for this study.
-Investigate [scientific question] using [data and metadata].
-Produce [outputs] using [compute access] within [budget].
+I have cryo-EM movies and sequences for a protein complex. Use
+https://github.com/BioSymphony/cryocore to reconstruct a map and build
+a model. Choose the tools, set them up, and run the analysis.
 
-Read skills/cryocore/SKILL.md and the relevant software registry entries.
-Choose methods, define comparison criteria, and plan the tool calls.
-Prepare the software and run the workflow within my stated scope.
-Handle format conversions and resolve recoverable failures. Check each
-result before passing it downstream. Return the scientific outputs,
-comparisons, commands, versions, and unresolved questions.
+Show me how well the model fits the density, flag regions that need
+review, and save the commands so I can reproduce the results.
 ```
+
+The [CryoCore skill](skills/cryocore/SKILL.md) gives your agent the workflow
+instructions. Include your available compute and budget with the request.
 
 ## What Your Agent Can Do
 
@@ -95,19 +94,18 @@ accessions, local fit metrics, and annotated figures.
 
 ## Plan A Computational Experiment
 
-Ask your agent to define the comparison before choosing a preferred result.
-For example, test whether particle picking changes reconstruction quality.
+Test whether changing the particle picker improves the reconstruction.
 
 ```text
-Compare Topaz and crYOLO on this dataset. Reserve annotated micrographs
-for evaluation and define precision, recall, and the matching distance
-before tuning. Carry each pick set through RELION with matched particle
-counts and refinement settings. Compare retained particles, half-map FSC,
-and local density quality.
+Would Topaz or crYOLO give us a better reconstruction from these movies?
+Use CryoCore to plan a fair comparison and run it. Keep some annotated
+micrographs out of training so we can check the picks independently.
+Refine both particle sets in RELION with matched particle counts and
+settings, then compare the maps and half-map FSC.
 
-Plan the GPU environment, storage, and compute cost for the full dataset.
-If a pilot is useful, specify how it leads into the full comparison.
-Run within my budget and return the comparison with commands and results.
+Estimate the compute and storage we'll need for the full dataset.
+Run within the budget I've given you, and show me where the methods
+agree, where they differ, and whether the differences hold up.
 ```
 
 Use the same approach to compare model builders against an experimental map,
