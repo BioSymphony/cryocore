@@ -1,8 +1,8 @@
 # Agent Quickstart
 
-Open the repository in your coding agent and paste the
-[agent prompt](../README.md#agent-prompt) with your goal. For a ready-made task,
-choose an [example prompt](../examples/agent-tasks/README.md).
+Give your agent the [CryoCore prompt](../README.md#agent-prompt) with your
+goal, inputs, and desired outputs. For a ready-made task, choose an
+[example prompt](../examples/agent-tasks/README.md).
 
 ## Choose A Skill
 
@@ -16,16 +16,13 @@ choose an [example prompt](../examples/agent-tasks/README.md).
 | Review a tool release or its license | [Toolwatch](../skills/cryocore-toolwatch/SKILL.md) |
 | Check changes before publication | [Public release review](../skills/cryocore-public-safety/SKILL.md) |
 
-## Check The Result
+## Choose, Run, And Connect Tools
 
-Use the [tool-use guide](tool-use-and-chaining.md) to find the command,
-required input format, and expected output for each step. The following command
-checks the local checkout without fetching scientific data or launching compute.
-
-```bash
-make readonly-check
-```
-
-For an individual artifact check or a release review, see the
-[validation command matrix](validation-command-matrix.md) or
-[release procedure](../PUBLIC_RELEASE.md).
+1. Find candidate methods in the [software registry](../references/software-registry.yaml).
+   Compare source versions, runtime requirements, and terms before choosing a tool.
+2. Use the [tool-use guide](tool-use-and-chaining.md) to select a bundled script
+   or compose an upstream command. Match each command to your inputs and
+   prepare the required [compute environment](compute-backends.md).
+3. Check results against the [validation requirements](../references/validation-gates.md).
+   Match file formats, units, and coordinate frames at each handoff.
+   Record the commands, versions, and output files.

@@ -4,8 +4,8 @@ Use this when creating or switching the public GitHub repository.
 
 ## Suggested Description
 
-Agent-ready workflows for cryo-EM map/model review, density support, figures,
-states, provider plans, schemas, validators, and tracker-ready issue waves.
+Cryo-EM and cryo-ET tools for agents to process movies, review maps and
+models, compare conformations, and make figures.
 
 ## Suggested Topics
 
@@ -44,23 +44,17 @@ logs, unpublished structures, or heavy/generated scientific artifacts.
 
 ## Pinned README Sections
 
-The first screen should show:
-
-- one-line value proposition
-- overview image
-- five-minute start
-- copy-paste agent prompt
-- core capabilities
+Open with the banner and the agent prompt. Follow with named tools, scientific
+use cases, and an example tool chain.
 
 ## Initial Announcement
 
 Suggested wording:
 
 ```text
-BioSymphony CryoCore gives scientific agents cryo-EM map/model review
-workflows: public accession summaries, density-support checks, structural
-figure plans, state-comparison plans, cloud/HPC execution prep, provider run
-review, tracker-ready issue waves, and explicit claim boundaries.
+Point your agent at BioSymphony CryoCore to choose cryo-EM and cryo-ET tools,
+prepare their environments, and connect tool calls. Use it to process movies,
+reconstruct maps, review fitted models, or compare conformations.
 ```
 
 Avoid claiming:
