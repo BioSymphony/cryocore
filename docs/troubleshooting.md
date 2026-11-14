@@ -58,9 +58,8 @@ Common blockers:
 
 - `remote_launch_allowed` is true in a public bridge manifest.
 - An inline base64 source bundle cannot be decoded and scanned.
-- A public `http.server` binds to `0.0.0.0` without authenticated access.
-- A public artifact server serves the repo workspace instead of
-  `runpod-execution/artifacts`.
+- The manifest enables the unauthenticated inspection server or starts a
+  Python file server. Use an authenticated egress route for execution.
 
 Regenerate the bridge manifest after fixing the source generator:
 

@@ -1,21 +1,15 @@
 # Tool Use And Chaining
 
-Use CryoCore's tool records and skills to build a sequence of calls for your
-task. Your agent runs those calls through its terminal or API tools. The
-repository supplies helpers and workflow contracts; scientific applications
-run in the environment you provide.
+Choose a workflow, find matching tools in the
+[registry](../references/software-registry.yaml), and run them in the
+environment you configure. Check releases and compatibility in the
+[November toolwatch](toolwatch-2026-11-13.md).
 
 ## Choose A Tool
 
-Search the [software registry](../references/software-registry.yaml) by role.
-Read the source and version, install requirements, license gate, status, smoke
-command, and expected outputs for each candidate. Check the review date before
-relying on a record. The [source review](toolwatch-2026-10-27.md) explains the
-latest additions.
-
-Use the matching [skill](../skills/) for task instructions. A `--help` or
-`--version` smoke command checks availability. Build the processing call from
-the selected version's documentation and the task's inputs.
+Check the version, input format, dependencies, terms, and expected outputs.
+Use the tool's smoke command to check availability. Use upstream documentation
+for the processing command.
 
 ## Callable Tools
 
@@ -31,10 +25,7 @@ the selected version's documentation and the task's inputs.
 The [micrograph QC guide](micrograph-qc-and-output-checks.md) covers the Miffi
 and CZI adapters, MRC header repair, and scientific environment setup.
 
-The [scripts index](../scripts/README.md) lists the remaining helpers. Use each
-helper's `--help` for its arguments. Dependencies belong in the selected
-runtime; the registry is a knowledge base, not an installer or an executable
-dispatch table.
+See the [scripts index](../scripts/README.md) for more commands.
 
 ## A Small Runnable Chain
 
@@ -51,15 +42,9 @@ python3 scripts/cryocore/schema_check.py \
   --instance .runtime/tool-chain/metadata.json --json
 ```
 
-The first call's output path is the second call's input. To fetch public
-metadata, add `--fetch` to the first call. Check `fetch_performed`, each response
-status, and errors before a dependent call: schema validity alone does not
-establish that a request succeeded.
-
-For a chain that performs coordinate analysis and creates figures, run
-`make demo-local`. The [demo implementation](../scripts/cryocore/t2r14_open_dossier.py)
-connects RCSB requests, mmCIF parsing, contact calculations, and SVG rendering.
-It uses deposited coordinates; map-fit validation requires experimental maps.
+The schema checker validates the metadata record. To fetch metadata as well,
+add `--fetch` to the first call and check each response status. To analyze
+coordinates and generate figures, run `make demo-local`.
 
 ## Connect Scientific Tools
 
@@ -81,15 +66,6 @@ conversion for the installed software. For each handoff, record:
 | Format, units, coordinate frame, and entity mapping | Whether the next tool can interpret the result |
 | Exit status, file checks, and scientific validation | Whether the result is ready for the intended next step |
 
-When a required check fails, retain the failure and correct the call or choose
-a suitable alternative. Continue independent steps when their inputs are
-ready. Keep original experimental evidence for validating AI-derived outputs.
-See the [validation requirements](../references/validation-gates.md).
-
-## Agent Integrations
-
-Use the skills from a source checkout or through your agent's
-[skill installation mechanism](skill-installation.md). The agent supplies
-command and API access. MCP integrations documented in individual tool records
-need their own setup. Trackers and task schedulers are optional coordination
-layers; they are not required for a local tool chain.
+Use the [validation requirements](../references/validation-gates.md) to check
+scientific outputs before passing them downstream. For agent setup, see
+[skill installation](skill-installation.md).

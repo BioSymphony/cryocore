@@ -1,6 +1,6 @@
 [project]
 name = "cryocore"
-version = "0.1.0-prealpha"
+version = "0.1.0a0"
 description = "Public-safe source-checkout toolkit for cryo-EM evidence workflows."
 readme = "README.md"
 requires-python = ">=3.10"

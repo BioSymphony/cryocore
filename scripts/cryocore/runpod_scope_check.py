@@ -31,10 +31,6 @@ SOURCELESS_WORKDIR_BASENAMES = {"cryocore"}
 INLINE_PAYLOAD_RE = re.compile(r"payload\s*=\s*(['\"])(?P<payload>[A-Za-z0-9+/=]+)\1")
 MAX_INLINE_BUNDLE_BYTES = 2_000_000
 MAX_INLINE_MEMBER_BYTES = 1_000_000
-PUBLIC_ARTIFACT_SERVER_MARKERS = (
-    "--directory runpod-execution/artifacts",
-    "cd runpod-execution/artifacts",
-)
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -161,7 +157,7 @@ def validate_inline_payloads(command: str, profile: str) -> list[str]:
     return errors
 
 
-def validate_startup_commands(commands: Any, access: dict[str, Any], profile: str) -> list[str]:
+def validate_startup_commands(commands: Any, profile: str) -> list[str]:
     errors: list[str] = []
     if not isinstance(commands, list):
         errors.append("startup.commands must be a list")
@@ -170,15 +166,8 @@ def validate_startup_commands(commands: Any, access: dict[str, Any], profile: st
         if not isinstance(command, str):
             errors.append(f"startup.commands[{index}] must be a string")
             continue
-        if "http.server" in command and "--bind 0.0.0.0" in command:
-            if access.get("public_services_require_auth") is not True:
-                errors.append(
-                    "public 0.0.0.0 artifact services must set access.public_services_require_auth=true"
-                )
-            if not any(marker in command for marker in PUBLIC_ARTIFACT_SERVER_MARKERS):
-                errors.append(
-                    "public artifact server must serve runpod-execution/artifacts, not the repository workspace"
-                )
+        if re.search(r"\bpython(?:3(?:\.\d+)?)?\s+-m\s+http\.server\b", command):
+            errors.append("startup must use authenticated artifact egress instead of Python HTTP serving")
         errors.extend(validate_inline_payloads(command, profile))
     return errors
 
@@ -239,7 +228,8 @@ def validate_bridge(
                         f"{commit_or_snapshot} ({detail})"
                     )
         elif repo_source == "inline_commands":
-            startup_commands = data.get("startup", {}).get("commands", [])
+            startup = data.get("startup", {})
+            startup_commands = startup.get("commands", []) if isinstance(startup, dict) else []
             if not isinstance(startup_commands, list) or not startup_commands:
                 errors.append("inline_commands requires startup.commands")
             workdir = str(repo.get("workdir", ""))
@@ -300,8 +290,16 @@ def validate_bridge(
     access = data.get("access", {})
     if not isinstance(access, dict):
         errors.append("access must be an object")
-        access = {}
-    errors.extend(validate_startup_commands(data.get("startup", {}).get("commands", []), access, profile))
+    startup = data.get("startup", {})
+    if not isinstance(startup, dict):
+        errors.append("startup must be an object")
+        startup = {}
+    inspection = startup.get("inspection", {})
+    if not isinstance(inspection, dict):
+        errors.append("startup.inspection must be an object")
+    elif inspection.get("http_artifact_server_port") not in (None, 0):
+        errors.append("startup.inspection must disable the unauthenticated artifact server")
+    errors.extend(validate_startup_commands(startup.get("commands", []), profile))
 
     if isinstance(tool_setup, dict) and tool_setup:
         tool_setup_env_ref = tool_setup.get("network_volume_env_var")

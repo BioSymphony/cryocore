@@ -1,7 +1,7 @@
 # BioSymphony CryoCore software registry.
 # Each entry must be checked from primary sources before status moves to ready.
 # Human-readable posture: docs/tooling-and-licensing.md
-# Last focused source check: 2026-10-27; per-entry source_checked marks reviewed records.
+# Last focused source check: 2026-11-13; per-entry source_checked marks reviewed records.
 # Earlier audits: 2026-08-30 for focused release, security, and cryo-ET updates;
 # 2026-07-05 for Computational-CryoEM / cryoDRGN toolwatch additions;
 # 2026-06-21 for targeted June toolwatch updates;
@@ -25,7 +25,10 @@ software:
     runtime_artifacts: "versions.json, relion_toolcheck.json"
     citation_notes: "Record RELION version and cite RELION methods papers appropriate to version."
     status: planned
-    notes: "Primary open-source SPA processing lane; preserve GPLv2 compliance and record compiler/CUDA support. GitHub marks 5.0.1 as Latest stable; 5.1.0 is available as a pre-release and should be reviewed before adoption."
+    notes: "Use the stable 5.0.1 release as the version baseline. Record the exact build, compiler and accelerator runtime."
+    upstream_release_url: "https://github.com/3dem/relion/releases/tag/5.0.1"
+    upstream_prerelease_url: "https://github.com/3dem/relion/releases/tag/5.1.0"
+    source_checked: "2026-11-13"
   warp_m:
     role: cryoem_cryoet_processing
     image_family: cryo-core
@@ -41,9 +44,9 @@ software:
     runtime_artifacts: "warp_toolcheck.json, preprocessing_manifests/"
     citation_notes: "Record Warp/M/WarpTools versions and cite corresponding methods."
     status: planned
-    notes: "Development release with Linux ARM64 support. Review the selected build, CUDA/.NET requirements, and RELION compatibility before execution; a release record is not a tested CryoCore image."
+    notes: "The dev41 package adds Linux ARM64 support. Subsequent source changes address tomogram dimensions, tilt-series CTF fitting, and masked half-map FSC. Pin the selected revision and verify physical dimensions and FSC."
     upstream_release_url: "https://github.com/warpem/warp/releases/tag/v2.0.0dev41"
-    source_checked: "2026-09-22"
+    source_checked: "2026-11-13"
   motioncor3:
     role: motion_correction
     image_family: cryo-core
@@ -66,9 +69,9 @@ software:
     image_family: cryo-core
     install_method: pip_or_source
     upstream_repo: "https://github.com/tbepler/topaz"
-    pypi_package: "topaz-em==0.3.20"
-    upstream_release_tag: "0.3.20"
-    upstream_release_date: "2026-05-11"
+    pypi_package: "topaz-em==0.3.21"
+    upstream_release_tag: "v0.3.21"
+    upstream_release_date: "2026-11-13"
     license_class: open_source_gplv3
     license_gate: source_compliance_for_images
     runpod_fit: strong
@@ -77,7 +80,9 @@ software:
     runtime_artifacts: "topaz_toolcheck.json, particle_pick_manifest.json"
     citation_notes: "Record model/checkpoint and training/inference parameters."
     status: planned
-    notes: "Open particle picking lane; keep source-compliance metadata with images. PyPI release history lists topaz-em 0.3.20 as the latest release on 2026-05-11."
+    notes: "Version 0.3.21 fixes particle-fraction estimation, negative sampling, repeated worker batches and MRC metadata. Compare retrained pickers on the same held-out cohort."
+    upstream_release_url: "https://github.com/tbepler/topaz/releases/tag/v0.3.21"
+    source_checked: "2026-11-13"
   miffi:
     role: micrograph_quality_filtering
     image_family: cryo-core
@@ -108,7 +113,10 @@ software:
     runtime_artifacts: "ctf_estimation_manifest.json"
     citation_notes: "Record CTFFIND version and microscope metadata."
     status: watch
-    notes: "Useful CTF lane; confirm CTFFIND major version and Janelia/binary/source redistribution terms before image inclusion."
+    notes: "The lab lists 5.0.2 without a confirmed release date. Review the exact package terms and verify outputs before comparing them with CTFFIND4."
+    upstream_download_version: "5.0.2"
+    upstream_docs: "https://grigoriefflab.umassmed.edu/ctf_estimation_ctffind_ctftilt"
+    source_checked: "2026-11-13"
   gctffind:
     role: gpu_ctf_estimation_cryoem_cryoet
     image_family: cryo-core
@@ -237,14 +245,17 @@ software:
     runtime_artifacts: "modelangelo_output/, model_build_manifest.json"
     citation_notes: "Record model weights, version, sequence inputs, and map processing."
     status: planned
-    notes: "Automatic cryo-EM model building; keep large weights in runtime caches or reviewed image layers with hashes. v1.0.18 changes install-script termination; v1.0.17 includes nucleotide postprocessing alignment fixes relevant to RNA/DNA map-to-model runs."
+    notes: "Version 1.0.18 fixes installer termination. Version 1.0.17 updated nucleotide postprocessing alignment. Record checkpoint source and hashes with each run."
+    upstream_release_url: "https://github.com/3dem/model-angelo/releases/tag/v1.0.18"
+    upstream_commit: "994945bdfa6e5368e0d62349a47792f4864eebc3"
+    source_checked: "2026-11-13"
   coot:
     role: model_review_building
     image_family: model-build
     install_method: package_or_source
     upstream_repo: "https://github.com/pemsley/coot"
-    upstream_release_tag: "1.2"
-    upstream_release_date: "2026-04-01"
+    upstream_release_tag: "Release-1.3.4"
+    upstream_release_date: "2026-10-20"
     license_class: open_source_gpl
     license_gate: source_compliance_for_images
     runpod_fit: possible
@@ -253,7 +264,10 @@ software:
     runtime_artifacts: "coot_session_notes.json"
     citation_notes: "Record Coot version and manual edits."
     status: planned
-    notes: "Useful local/GUI model review lane; scripted use should emit edit provenance. Coot development blog reports Coot 1.2 released 2026-04-01, with JSON-RPC/MCP posture worth tracking for agent-guided review."
+    notes: "Version 1.3.4 changes mmCIF writing and EMDB ID parsing. Check model round trips and retain edit provenance."
+    upstream_release_url: "https://github.com/pemsley/coot/releases/tag/Release-1.3.4"
+    upstream_commit: "7ec8294389101e4ca897bc4e533590bb49578b2e"
+    source_checked: "2026-11-13"
   cryosparc:
     role: cryoem_reconstruction
     image_family: cryo-core
@@ -261,8 +275,8 @@ software:
     upstream_docs: "https://guide.cryosparc.com/"
     upstream_major_release_tag: "v5.0"
     upstream_major_release_date: "2026-01-27"
-    upstream_patch_release_tag: "v5.0.7"
-    upstream_patch_release_date: "2026-08-14"
+    upstream_patch_release_tag: "v5.1.2"
+    upstream_patch_release_date: "2026-11-09"
     license_class: noncommercial_academic_or_commercial_license
     license_gate: required_runtime_license_id
     runpod_fit: possible
@@ -271,15 +285,18 @@ software:
     runtime_artifacts: "cryosparc_project_manifest.json, cryosparc_versions.json, license-gates.json"
     citation_notes: "Record CryoSPARC version, job graph, processing parameters, and export ledger."
     status: gated
-    notes: "No installer, license ID, secrets, project DB dump, or proprietary package in git or public images; runtime access only after operator gate. The public release record listed v5.0.7 during the 2026-08-30 audit."
+    notes: "Version 5.1 defaults to float16 for motion and extraction outputs. Check downstream readers and record junk-mask settings. Version 5.0.8 fixes potential unintended file deletion during Live compaction for deployments on 5.0. Review the runtime license and project access."
+    upstream_release_url: "https://cryosparc.com/updates/v5.1"
+    license_url: "https://guide.cryosparc.com/licensing"
+    source_checked: "2026-11-13"
   cryosparc_tools:
     role: cryosparc_metadata_export_adapter
     image_family: metadata
     install_method: pip_or_source
     upstream_repo: "https://github.com/cryoem-uoft/cryosparc-tools"
     upstream_docs: "https://tools.cryosparc.com/"
-    upstream_release_tag: "v5.0.3"
-    upstream_release_date: "2026-05-04"
+    upstream_release_tag: "v5.1.0"
+    upstream_release_date: "2026-11-05"
     license_class: open_source_bsd_3_clause
     license_gate: cryosparc_runtime_license_for_project_access
     runpod_fit: possible
@@ -288,14 +305,16 @@ software:
     runtime_artifacts: "cryosparc_export_manifest.json, metadata_conversion_manifest.json"
     citation_notes: "Record cryosparc-tools version, CryoSPARC project and job IDs, exported metadata paths, and CryoSPARC license gate."
     status: planned
-    notes: "BSD adapter for scripting and metadata export. It does not clear CryoSPARC runtime, project DB, license, or secret-handling gates."
+    notes: "Match the client to the CryoSPARC minor release, including Tools 5.0.3 for 5.0. Tools 5.1 requires Python 3.10 or later and fixes STAR block parsing. Project access depends on the separately licensed runtime."
+    upstream_release_url: "https://github.com/cryoem-uoft/cryosparc-tools/releases/tag/v5.1.0"
+    source_checked: "2026-11-13"
   phenix:
     role: model_refinement_validation
     image_family: model-build
     install_method: runtime_installer_or_existing_license
-    upstream_release_tag: "2.0"
-    upstream_build: "2.0-5936"
-    upstream_release_date: "2026-01"
+    upstream_release_tag: "2.2.1"
+    upstream_build: "2.2.1-6174"
+    upstream_release_date: "2026-09-03"
     license_class: academic_or_commercial_license
     license_gate: license_required
     runpod_fit: possible
@@ -304,7 +323,12 @@ software:
     runtime_artifacts: "phenix_validation_summary.json"
     citation_notes: "Record Phenix version and module outputs."
     status: gated
-    notes: "Runtime-gated refinement/validation lane; no license files in repo. Phenix mailing-list announcement reports Phenix 2.0 build 2.0-5936 available in January 2026."
+    notes: "Record the exact licensed build and verify report parsing before comparing cryo-EM validation outputs."
+    upstream_release_url: "https://phenix-online.org/download/nightly_builds.cgi"
+    upstream_prerelease_tag: "2.3rc2"
+    upstream_prerelease_build: "2.3rc2-6237"
+    upstream_prerelease_date: "2026-11-05"
+    source_checked: "2026-11-13"
   servalcat:
     role: model_refinement_validation
     image_family: model-build
@@ -326,8 +350,8 @@ software:
     role: visualization_figures_model_review
     image_family: model-build
     install_method: runtime_installer_or_local_review
-    upstream_release_tag: "1.11"
-    upstream_release_date: "2025-12-16"
+    upstream_release_tag: "1.12"
+    upstream_release_date: "2026-06-11"
     upstream_docs: "https://www.rbvi.ucsf.edu/chimerax/"
     license_class: no_cost_noncommercial
     license_gate: noncommercial_terms
@@ -337,7 +361,10 @@ software:
     runtime_artifacts: "chimerax_session.cxs, chimerax_render_manifest.json, executed_commands.jsonl"
     citation_notes: "Record ChimeraX version, session, command script, and operator use posture."
     status: gated
-    notes: "Intentionally duplicated with CryoCore. Do not redistribute binaries or store license acceptance records in git."
+    notes: "Intentionally duplicated with Structure Factory. Verify the platform package and applicable noncommercial or commercial terms. Record its build and package digest."
+    upstream_release_url: "https://www.rbvi.ucsf.edu/chimerax/data/release-info/production.json"
+    upstream_build: "0ad7e77"
+    source_checked: "2026-11-13"
   pymol:
     role: visualization_figures_model_review
     image_family: model-build
@@ -377,10 +404,8 @@ software:
     install_method: runtime_installer_or_package_after_component_review
     upstream_docs: "https://www.ccpem.ac.uk/software/licences/"
     upstream_downloads: "https://www.ccpem.ac.uk/software/downloads/"
-    upstream_release_tag: "Doppio 1.5.0"
-    upstream_release_date: "2026-02-02"
-    upstream_beta_tag: "Doppio 1.6 beta"
-    upstream_beta_date: "2026-04-23"
+    upstream_release_tag: "Doppio 1.6.1"
+    upstream_release_date: "2026-09-30"
     license_class: suite_license_plus_component_terms
     license_gate: license_and_component_terms_review
     runpod_fit: possible
@@ -389,7 +414,9 @@ software:
     runtime_artifacts: "ccpem_toolcheck.json, component_license_manifest.json"
     citation_notes: "Record CCP-EM suite version plus each invoked component and citation."
     status: gated
-    notes: "Suite license does not clear all included or separately redistributed packages; public images require component-by-component review. CCP-EM downloads list Doppio 1.5.0 as current stable and 1.6 beta as available."
+    notes: "Doppio 1.6.1 is available for Linux and macOS. Review suite and component terms separately."
+    upstream_release_url: "https://www.ccpem.ac.uk/software/downloads/"
+    source_checked: "2026-11-13"
   kihara_suite:
     role: map_analysis_model_building_quality
     image_family: model-build
@@ -507,7 +534,7 @@ software:
     image_family: cryo-core
     install_method: source_after_weight_and_cryosparc_review
     upstream_repo: "https://github.com/yanyang1998/CryoDECO"
-    upstream_preprint: "https://doi.org/10.65215/LTSpreprints.2025.12.30.000075"
+    upstream_preprint: "https://langtaosha.org.cn/lts/en/preprint/view/75/1688"
     license_class: open_source_gplv3_plus_weight_terms_review
     license_gate: source_compliance_cryo_ief_weights_and_cryosparc_inputs_review
     runpod_fit: possible
@@ -516,10 +543,14 @@ software:
     runtime_artifacts: "cryodeco_run_manifest.json, latent_features/, clustered_maps/, assignment_tables/"
     citation_notes: "Record CryoDECO commit, Cryo-IEF weight source and hash, CryoSPARC input job, particle provenance, and run parameters."
     status: watch
-    notes: "CryoSPARC-linked heterogeneity analysis using external Cryo-IEF checkpoints. The September 2 commit adds k_est, but the README still describes incomplete release support. Verify behavior, checkpoint terms, particle/state joins, and independent FSC before adoption."
-    upstream_commit: "f44bcf69d3aa26ccb4b739e050c3bf4bb8417900"
-    upstream_commit_date: "2026-09-02"
-    source_checked: "2026-09-22"
+    notes: "Preprint v3 and the November source document adaptive latent gating and automatic cluster count with fixed fallback. The source pins cryosparc-tools 4.7.1. Check particle exports from the selected runtime, record fallback use, and validate assignments with independent evidence. The LFS digest and MIT model-card declaration are upstream metadata."
+    upstream_commit: "ea2c78ec671768087488b0679b9a871a6ea33e7c"
+    upstream_commit_date: "2026-11-06"
+    source_checked: "2026-11-13"
+    weight_source: "https://huggingface.co/westlake-repl/Cryo-IEF/tree/c259a597febe320fad5b9dade1fc98dfeea6b777/cryo_ief_checkpoint/DECO_ief_vit_s"
+    weight_sha256_from_lfs: "eb6470211a2cc4c60b10c3173dd43a056e500702868b1d4cc4b16c5417b865d3"
+    upstream_preprint_date: "2026-11-03"
+    weight_license_declared: "MIT"
   cryowizard:
     role: cryosparc_automation_watch
     image_family: cryo-core
@@ -603,7 +634,12 @@ software:
     runtime_artifacts: "molstar_viewer_bundle/"
     citation_notes: "Record viewer build/version."
     status: planned
-    notes: "Browser-based public-safe structure viewer lane."
+    notes: "Browser-based structure and volume viewer. Record the runtime version with exported views."
+    upstream_repo: "https://github.com/molstar/molstar"
+    upstream_release_tag: "v5.13.1"
+    upstream_release_url: "https://github.com/molstar/molstar/releases/tag/v5.13.1"
+    upstream_release_date: "2026-10-08"
+    source_checked: "2026-11-13"
   blender:
     role: publication_figures_animation
     image_family: figures
@@ -622,8 +658,8 @@ software:
     image_family: model-build
     install_method: conda_or_source
     upstream_repo: "https://github.com/YangLab-SDU/CryoAtom"
-    upstream_release_tag: "v2.1.0"
-    upstream_release_date: "2026-03-17"
+    upstream_release_tag: "v2.2.0"
+    upstream_release_date: "2026-10-28"
     license_class: open_source_mit
     license_gate: weight_license_and_size_review
     runpod_fit: strong
@@ -632,7 +668,10 @@ software:
     runtime_artifacts: "cryoatom_output/, cryoatom_model_build_manifest.json"
     citation_notes: "Record CryoAtom version, weight hashes, sequence/database inputs, and map preprocessing."
     status: planned
-    notes: "Useful ModelAngelo complement for protein/RNA/DNA complexes; weights stay in runtime caches or reviewed layers. v2.1.0 adds multi-GPU posture and remains a strong RNA/DNA map-to-model comparison lane."
+    notes: "Version 2.2.0 corrects map-origin placement and a stage-1 phosphate-coordinate offset. Version 2.1.1 updates checkpoints. Verify their terms and hashes, then check coordinate alignment and fit against the original experimental map."
+    upstream_release_url: "https://github.com/YangLab-SDU/CryoAtom/releases/tag/v2.2.0"
+    upstream_commit: "9c781bbe8711d50ab58eb7ca0fefdae590e241bc"
+    source_checked: "2026-11-13"
   dynamight:
     role: flexible_refinement_heterogeneity
     image_family: cryo-core
@@ -751,14 +790,18 @@ software:
     runtime_artifacts: "nextpyp_project_manifest.json, dependency_license_manifest.json"
     citation_notes: "Record nextPYP version and each invoked dependency."
     status: planned
-    notes: "Useful provider-neutral cryoEM/cryoET workflow platform; dependencies such as IMOD/cisTEM/CTFFIND remain separately gated."
+    notes: "Version 0.7.3 includes prismPYP and optional Noise2Map and IsoNet2 routes. Record the versions and terms of invoked tools, including IMOD, cisTEM and CTFFIND."
+    upstream_release_tag: "v0.7.3"
+    upstream_release_date: "2026-03-30"
+    upstream_release_url: "https://nextpyp.app/files/pyp/latest/docs/changelog.html"
+    source_checked: "2026-11-13"
   scipion_xmipp:
     role: workflow_provenance_format_conversion
     image_family: cryo-core
     install_method: conda_or_source_after_plugin_review
     upstream_docs: "https://scipion-em.github.io/docs/release-3.0.0/"
-    pypi_package: "scipion-em==3.11.0"
-    pypi_release_date: "2026-03-20"
+    pypi_package: "scipion-em==3.11.1"
+    pypi_release_date: "2026-10-08"
     xmipp_pypi_package: "scipion-em-xmipp==29.0.1"
     xmipp_pypi_release_date: "2026-07-03"
     license_class: mixed_open_source_plugin_terms
@@ -769,7 +812,14 @@ software:
     runtime_artifacts: "scipion_project_manifest.json, plugin_license_manifest.json"
     citation_notes: "Record Scipion, Xmipp, and plugin versions."
     status: planned
-    notes: "Good provenance and conversion layer; current package pins make the core and Xmipp plugin versions explicit. Plugin execution must preserve each invoked tool's license posture."
+    notes: "Version the app, EM core, PyWorkflow and plugins independently. The CryoSPARC plugin 5.0.2 fixes class collapse with previously aligned particles. Miffi plugin 1.2.0 changes failure and resume behavior. Record native class membership and retain failed micrograph IDs separately from QC rejections."
+    scipion_app_package: "scipion-app==3.9.0"
+    scipion_pyworkflow_package: "scipion-pyworkflow==3.12.0"
+    scipion_cryosparc_plugin: "scipion-em-cryosparc2==5.0.2"
+    scipion_miffi_plugin: "scipion-em-miffi==1.2.0"
+    source_checked: "2026-11-13"
+    scipion_cryosparc_plugin_release_url: "https://pypi.org/project/scipion-em-cryosparc2/5.0.2/"
+    scipion_miffi_plugin_release_url: "https://pypi.org/project/scipion-em-miffi/1.2.0/"
   eman2:
     role: cryoem_processing_validation_alternative
     image_family: cryo-core
@@ -783,7 +833,11 @@ software:
     runtime_artifacts: "eman2_toolcheck.json, eman2_project_manifest.json"
     citation_notes: "Record EMAN2/SPHIRE versions and command graph."
     status: planned
-    notes: "Independent processing and validation cross-check lane; source-compliance review required for images."
+    notes: "The 2.99.86 Conda packages are development builds. Record platform, package digest and terms. EMAN3's draft CTF and picking programs have a separate source revision."
+    upstream_prerelease_tag: "v2.99.86"
+    upstream_prerelease_date: "2026-11-10"
+    upstream_prerelease_url: "https://github.com/cryoem/eman2/releases/tag/v2.99.86"
+    source_checked: "2026-11-13"
   eman2_e2gmm:
     role: heterogeneity_second_opinion
     image_family: cryo-core
@@ -911,8 +965,8 @@ software:
     image_family: cryo-core
     install_method: source_after_dataset_and_dependency_review
     upstream_repo: "https://github.com/bpowell122/tomodrgn"
-    upstream_release_tag: "v1.0.4"
-    upstream_release_date: "2026-07-13"
+    upstream_release_tag: "v1.0.5"
+    upstream_release_date: "2026-10-23"
     license_class: open_source_gplv3_dataset_terms_review
     license_gate: source_compliance_dataset_checkpoint_review
     runpod_fit: possible
@@ -921,7 +975,10 @@ software:
     runtime_artifacts: "tomodrgn_run_manifest.json, latent_embeddings/, subtomogram_state_maps/"
     citation_notes: "Record tomoDRGN version, input tilt/subtomogram provenance, training parameters, and output maps."
     status: watch
-    notes: "Extends cryoDRGN-style continuous heterogeneity analysis to cryo-ET subtomograms. Upstream requires raw, non-CTF-premultiplied particle series. Keep watch until that input contract, a small public fixture, and a runtime profile are pinned."
+    notes: "Version 1.0.5 supports compact visible-tilt particle stacks from WarpTools 2.0.0dev40 or newer. Use non-CTF-premultiplied inputs. Check STAR round trips, particle IDs and tilt visibility."
+    upstream_release_url: "https://github.com/bpowell122/tomodrgn/releases/tag/v1.0.5"
+    upstream_commit: "65ef355e91918ff25a8a040da17eca8c2c59edc8"
+    source_checked: "2026-11-13"
   aretomo3:
     role: cryoet_tilt_series_preprocessing
     image_family: cryo-core
@@ -1194,8 +1251,8 @@ software:
     image_family: model-build
     install_method: source_or_runtime_after_weight_review
     upstream_docs: "https://www.nature.com/articles/s41467-026-71794-1"
-    upstream_release_date: "2026-05-16"
-    license_class: code_and_weight_terms_review
+    upstream_release_date: "2026-07-29"
+    license_class: open_source_mit_weight_use_context_review
     license_gate: model_weight_and_derived_map_review
     runpod_fit: possible
     gpu_class: "L40S/A100/H100"
@@ -1203,7 +1260,12 @@ software:
     runtime_artifacts: "emready2_run_manifest.json, enhanced_map_manifest.json, model_weight_manifest.json"
     citation_notes: "Record EMReady2 code source, model weights, input maps, parameters, and Nature Communications citation."
     status: watch
-    notes: "May 2026 map-enhancement method for cryoEM and cryoET. Enhanced maps are derived evidence only and must not replace original map/model validation."
+    notes: "The source enhances maps and annotates main-chain structure. Review checkpoint terms and validate any added detail against the original map and independent experimental evidence."
+    upstream_repo: "https://github.com/huang-laboratory/EMReady"
+    upstream_release_tag: "2.1.2"
+    upstream_release_url: "https://github.com/huang-laboratory/EMReady/releases/tag/2.1.2"
+    upstream_commit: "1ad6a3c570a0c19a98e724a9947f3298af122909"
+    source_checked: "2026-11-13"
   phenixcraft:
     role: alphafold_assisted_phenix_model_building_watch
     image_family: model-build
@@ -1306,15 +1368,19 @@ software:
     runtime_artifacts: "nextflow_trace.txt, workflow-run-summary.json"
     citation_notes: "Record Nextflow version, workflow ref, executor, and profile."
     status: planned
-    notes: "Canonical candidate for provider-neutral workflow profiles after current manifest contracts stabilize."
+    notes: "Version 26.10.6 changes typed-process hashing and resume behavior. Compare cached and fresh attempts on a small fixture."
+    upstream_release_tag: "v26.10.6"
+    upstream_release_date: "2026-11-12"
+    upstream_release_url: "https://github.com/nextflow-io/nextflow/releases/tag/v26.10.6"
+    source_checked: "2026-11-13"
   nf_prov:
     role: nextflow_provenance_plugin
     image_family: provider-neutral
     install_method: nextflow_plugin
     upstream_repo: "https://github.com/nextflow-io/nf-prov"
-    upstream_registry: "https://registry.nextflow.io/plugins/nf-prov@1.7.0"
-    upstream_release_tag: "1.7.0"
-    upstream_release_date: "2026-01-05"
+    upstream_registry: "https://registry.nextflow.io/plugins/nf-prov@1.8.0"
+    upstream_release_tag: "1.8.0"
+    upstream_release_date: "2026-10-13"
     license_class: open_source_apache_2
     license_gate: none
     runpod_fit: possible
@@ -1323,7 +1389,9 @@ software:
     runtime_artifacts: "workflow-run-crate/, biocompute-object.json, nextflow_provenance_manifest.json"
     citation_notes: "Record nf-prov version, Nextflow version, executor, workflow ref, and generated provenance formats."
     status: planned
-    notes: "Nextflow plugin that emits BioCompute Object and Workflow Run RO-Crate outputs. Good first adapter for workflow provenance once a Nextflow lane is active."
+    notes: "Version 1.8.0 adds typed workflow support. Inspect command arguments and project files included in Workflow Run RO-Crates before sharing them."
+    upstream_release_url: "https://github.com/nextflow-io/nf-prov/releases/tag/1.8.0"
+    source_checked: "2026-11-13"
   snakemake:
     role: workflow_orchestration
     image_family: provider-neutral
@@ -1343,8 +1411,8 @@ software:
     image_family: provider-neutral
     install_method: system_package_or_hpc_module
     upstream_repo: "https://github.com/apptainer/apptainer"
-    upstream_release_tag: "v1.5.4"
-    upstream_release_date: "2026-09-22"
+    upstream_release_tag: "v1.5.5"
+    upstream_release_date: "2026-10-22"
     license_class: open_source_bsd_3_clause
     license_gate: none
     runpod_fit: not_primary
@@ -1353,10 +1421,13 @@ software:
     runtime_artifacts: "sif_manifest.json, container-provenance.json"
     citation_notes: "Record Apptainer version and SIF hash."
     status: planned
-    notes: "HPC container runtime. Upstream reports local privilege escalation in apptainer-suid 1.5.0 through 1.5.3; 1.5.4 fixes the affected mode. Require a patched runtime before execution. Record SIF hashes and build provenance."
-    upstream_release_url: "https://github.com/apptainer/apptainer/releases/tag/v1.5.4"
+    notes: "Version 1.5.5 is stable. Version 1.5.4 fixed the linked SUID advisory. Record the exact runtime build and SIF digest."
+    upstream_release_url: "https://github.com/apptainer/apptainer/releases/tag/v1.5.5"
     upstream_advisory: "https://github.com/apptainer/apptainer/security/advisories/GHSA-4wg8-vhjg-jq8p"
-    source_checked: "2026-09-22"
+    source_checked: "2026-11-13"
+    upstream_prerelease_tag: "v1.6.0-rc.1"
+    upstream_prerelease_date: "2026-11-03"
+    upstream_prerelease_url: "https://github.com/apptainer/apptainer/releases/tag/v1.6.0-rc.1"
   ro_crate:
     role: provenance_packaging
     image_family: provider-neutral
@@ -1501,7 +1572,9 @@ software:
     runtime_artifacts: "public_accession_metadata.json"
     citation_notes: "Record EMDB accession, fitted PDBs, validation analysis links, and response hashes."
     status: planned
-    notes: "Metadata-only map and fitted-model discovery; no map downloads by default."
+    notes: "Use the API for accession metadata and reference EMDB Validation Analysis reports by entry. Review download requirements separately."
+    upstream_validation: "https://www.ebi.ac.uk/emdb/va/"
+    source_checked: "2026-11-13"
   rcsb_pdb_api:
     role: public_structure_metadata
     image_family: metadata
@@ -1535,8 +1608,8 @@ software:
     image_family: "cryo-core"
     install_method: "source_after_terms_and_runtime_review"
     upstream_repo: "https://github.com/huang-laboratory/EM3DFold"
-    upstream_commit: "103ca12358f327a9a8904d21d708726e760d3baa"
-    upstream_commit_date: "2026-07-23"
+    upstream_commit: "6f4deed22eba0b6ca922d958ddf073463fbb8738"
+    upstream_commit_date: "2026-11-02"
     upstream_paper: "https://doi.org/10.64898/2026.09.16.752067"
     upstream_preprint_date: "2026-09-18"
     license_class: "source_and_weight_terms_unresolved"
@@ -1544,11 +1617,11 @@ software:
     gpu_class: "NVIDIA GPU; upstream specifies at least 12 GB VRAM"
     smoke_command: "em3dfold build --help"
     runtime_artifacts: "model_build_manifest.json, sequence_assignment_candidates.tsv, map_model_fit.json"
-    notes: "Language-model-assisted protein, RNA, and DNA building. No repository license or tagged release verified. Retain sequence alternatives and entropy outputs; validate models against original experimental maps and geometry."
+    notes: "The November source updates tracing and optional short-chain pruning. Preserve unpruned results for comparison. Repository and checkpoint terms need review."
     runpod_fit: "possible"
     citation_notes: "Record the cited method, exact code revision, input hashes, checkpoint hashes, parameters, and independent validation."
     status: "watch"
-    source_checked: "2026-09-22"
+    source_checked: "2026-11-13"
   locscale:
     role: "map_postprocessing_with_uncertainty"
     image_family: "cryo-core"
@@ -1598,19 +1671,22 @@ software:
     install_method: "source_after_terms_and_runtime_review"
     upstream_repo: "https://github.com/kiharalab/Emap2lig"
     upstream_paper: "https://doi.org/10.64898/2026.06.01.729423"
-    pypi_package: "emap2lig==0.4.1"
-    pypi_release_date: "2026-06-19"
+    pypi_package: "emap2lig==0.7.1"
+    pypi_release_date: "2026-10-31"
     weight_license: "https://huggingface.co/KiharaLab/Emap2lig/blob/main/LICENSE.md"
     license_class: "open_source_gplv3_code_academic_nonprofit_weights"
     license_gate: "weight_use_context_and_download_review"
     status: "gated"
     smoke_command: "emap2lig --help"
     runtime_artifacts: "ligand_candidates.json, model_build_manifest.json, map_model_fit.json"
-    notes: "Detects ligand density and builds candidate ligand models. Trained weights have separate academic/nonprofit research terms. Record ligand identity alternatives, chemistry, local fit, and unsupported density before assigning a ligand."
+    notes: "The checkpoint terms limit use to eligible academic or nonprofit research intended for dissemination. Review the exact grant before downloading. Assess identity alternatives, chemistry and original density when evaluating candidates."
     runpod_fit: "possible"
     gpu_class: "GPU; verify selected runtime"
     citation_notes: "Record the cited method, exact code revision, input hashes, checkpoint hashes, parameters, and independent validation."
-    source_checked: "2026-09-22"
+    source_checked: "2026-11-13"
+    upstream_release_tag: "v0.7.1"
+    upstream_release_date: "2026-10-31"
+    upstream_release_url: "https://github.com/kiharalab/Emap2lig/releases/tag/v0.7.1"
   cryouni:
     role: "particle_embedding_and_heterogeneity_analysis"
     image_family: "cryo-core"
@@ -1687,7 +1763,6 @@ software:
     agent_license: "https://raw.githubusercontent.com/alncat/opus-et-agent/256b213b80c3243fb8e25d090d9a601be7ddb787/LICENSE"
     upstream_commit_url: "https://github.com/alncat/opusTomo/commit/0f84aeb606fc7d49783ef90292def9a920fef70b"
     agent_commit_url: "https://github.com/alncat/opus-et-agent/commit/256b213b80c3243fb8e25d090d9a601be7ddb787"
-
   tm_post:
     role: template_bias_measurement
     image_family: cryo-core
@@ -1706,7 +1781,6 @@ software:
     status: planned
     source_checked: "2026-10-27"
     notes: "Source review only. Paper-matched mask needs --top_n 100 --threshold_divisor 5; CLI default divisor is 10. Validate grids, origins, axes, voxel sizes and normalization. The --templates path writes diff_from_templates.mrc beside its input, so use task-owned copies. JSON receipts are proposed adapter outputs, not verified native output."
-
   cryoace:
     role: experimental_map_guided_model_comparison
     image_family: model-build
@@ -1724,7 +1798,6 @@ software:
     status: gated
     source_checked: "2026-10-27"
     notes: "Source review only; checkpoint bytes/hash and runtime unverified. README example uses an external MSA server; decide sequence-upload scope before execution. Validate original-map support, geometry, register and completeness. CryoCore owns evidence evaluation; Structure Factory retains prediction-runtime ownership. Receipt names are proposed integration outputs."
-
   relay:
     role: workflow_orchestration
     image_family: orchestration
@@ -1742,3 +1815,252 @@ software:
     status: watch
     source_checked: "2026-10-27"
     notes: "No published GitHub release verified. Requires .NET 10 and Python >=3.10 for Bakery. Smoke command checks .NET only. Review input/command/output exports, cancellation and restart in isolated Linux before adoption; CPU/memory reservations are accounting rather than hard limits. Proposed receipt names are not verified exports."
+  cryocodex:
+    role: map_postprocessing
+    image_family: cryo-core
+    install_method: pinned_source_and_checkpoint_review
+    upstream_repo: "https://github.com/YangLab-SDU/CryoCodex"
+    upstream_release_tag: "v1.0.0"
+    upstream_release_date: "2026-10-28"
+    upstream_commit: "a35e73a72f9cbc2b13cf6f8d95cf963cb704ca17"
+    upstream_paper: "https://doi.org/10.64898/2026.09.30.755675"
+    plugin_package: "scipion-em-cryocodex==0.3.2"
+    plugin_release_date: "2026-11-01"
+    license_class: open_source_mit_checkpoint_terms_unverified
+    license_gate: checkpoint_identity_and_terms_review
+    runpod_fit: possible
+    gpu_class: "CUDA GPU"
+    smoke_command: "manual: inspect the selected backend and checkpoint manifest"
+    runtime_artifacts: "postprocessing_manifest.json, quality_map_manifest.json"
+    citation_notes: "Record checkpoint hashes, source revision and map grid."
+    status: watch
+    source_checked: "2026-11-13"
+    notes: "Resolve first-run checkpoint terms and hashes. Preserve original maps and check cropping, padding and grid joins before comparing added detail with withheld experimental evidence."
+  cryoatlas:
+    role: atomic_model_building_benchmark
+    image_family: metadata
+    install_method: metadata_then_gated_evaluator
+    upstream_repo: "https://github.com/oulling/CryoAtlas-Code"
+    upstream_commit: "920e3025add6b0e9c311dc1c16e1e8ba8c9969ba"
+    upstream_preprint: "https://arxiv.org/abs/2610.41411"
+    upstream_preprint_date: "2026-10-30"
+    upstream_dataset: "https://huggingface.co/datasets/markfaa/CryoAtlas/tree/3900388d7b3e9c06e5cecd7eba9f7fd9c34164cb"
+    license_class: cc_by_nc_4_0_evaluator_and_dataset
+    license_gate: use_context_dataset_and_metric_dependency_review
+    runpod_fit: not_primary
+    gpu_class: "CPU; dependencies vary"
+    smoke_command: "manual: inspect evaluator, dataset revision and metric dependencies"
+    runtime_artifacts: "cohort_manifest.json, benchmark_metrics.tsv"
+    citation_notes: "Record dataset and evaluator revisions, eligibility and metric versions."
+    status: gated
+    source_checked: "2026-11-13"
+    notes: "The paper reports 618 common completions among 721 eligible cases. Record failures and timeouts and compare metrics over the shared completed cohort. Review US-align, Phenix and ChimeraX separately."
+  cryoemservices:
+    role: facility_processing_orchestration
+    image_family: orchestration
+    install_method: pip_after_dependency_review
+    upstream_repo: "https://github.com/DiamondLightSource/cryoem-services"
+    upstream_release_tag: "v1.6.0"
+    upstream_release_date: "2026-10-27"
+    upstream_commit: "e31e5d9e1e05e1abb9d85fbb73cb1faac45a435c"
+    pypi_package: "cryoemservices==1.6.0"
+    companion_murfey_package: "murfey==0.28.2"
+    companion_murfey_release_date: "2026-11-11"
+    companion_murfey_release_url: "https://pypi.org/project/murfey/0.28.2/"
+    license_class: open_source_bsd_3_clause
+    license_gate: external_executable_terms_and_facility_access_review
+    runpod_fit: possible
+    gpu_class: "CPU service; workers depend on selected tools"
+    smoke_command: "cryoemservices.service --help"
+    runtime_artifacts: "recipe_manifest.json, raw_job_receipts/, native_logs/"
+    citation_notes: "Record service and recipe versions, invocation and executable identity."
+    status: watch
+    source_checked: "2026-11-13"
+    notes: "BSD-licensed Python services use recipes to run external executables and produce RELION-continuable output. Python 3.11 or later. Review executable terms and facility access separately."
+  imod:
+    role: tomography_processing
+    image_family: cryo-core
+    install_method: package_after_component_review
+    upstream_docs: "https://bio3d.colorado.edu/imod/download.html"
+    upstream_release_tag: "5.1.13"
+    license_url: "https://bio3d.colorado.edu/imod/COPYRIGHT.txt"
+    license_class: mixed_component_terms
+    license_gate: exact_distribution_and_component_review
+    runpod_fit: possible
+    gpu_class: "CPU/GPU depending on operation"
+    smoke_command: "imod -v"
+    runtime_artifacts: "alignment_manifest.json, reconstruction_manifest.json"
+    citation_notes: "Record the full distribution version, component versions and coordinate conventions."
+    status: watch
+    source_checked: "2026-11-13"
+    notes: "The official downloads page lists 5.1.13 as stable. Review the exact package and terms for separately licensed CTFFIND and RAPTOR components."
+  icecream:
+    role: tomogram_missing_wedge_estimation
+    image_family: cryo-core
+    install_method: source_after_dependency_review
+    upstream_repo: "https://github.com/swing-research/icecream"
+    upstream_release_tag: "v0.4"
+    upstream_release_date: "2026-04-23"
+    upstream_commit: "40fdd5f4ecc78be22e846148edcd538ad84edb3c"
+    upstream_paper: "https://journals.iucr.org/d/issues/2026/04/00/zi5009/"
+    license_class: open_source_mit
+    license_gate: dataset_and_dependency_review
+    runpod_fit: possible
+    gpu_class: "CUDA GPU"
+    smoke_command: "manual: inspect the split-input configuration"
+    runtime_artifacts: "tomogram_validation_manifest.json"
+    citation_notes: "Record source, input split provenance and reconstruction criteria."
+    status: watch
+    source_checked: "2026-11-13"
+    notes: "The April 23 release estimates missing-wedge information using independent input views. Upstream flags a PyTorch 2.9 float16 issue. Retain original tilts and assess support from held-out measurements."
+  arctic:
+    role: tilt_quality_control
+    image_family: cryo-core
+    install_method: source_after_checkpoint_review
+    upstream_repo: "https://github.com/turonova/ARCTiC"
+    upstream_commit: "b3fdcaafcd3636e3938e22411e4dedf9d540ebee"
+    upstream_commit_date: "2026-07-04"
+    upstream_paper: "https://doi.org/10.1016/j.yjsbx.2025.100130"
+    license_class: open_source_gplv3_weight_terms_review
+    license_gate: checkpoint_and_source_compliance_review
+    runpod_fit: possible
+    gpu_class: "GPU; verify selected runtime"
+    smoke_command: "manual: inspect the pinned source and checkpoint settings"
+    runtime_artifacts: "tilt_qc_manifest.json, tilt_decisions.tsv"
+    citation_notes: "Record tilt identities, scores, exclusions and checkpoint provenance."
+    status: watch
+    source_checked: "2026-11-13"
+    notes: "Scores tilt corruption. Retain all tilt decisions and measure angular coverage and reconstruction effects after any exclusions."
+  checkmysequence:
+    role: protein_register_validation
+    image_family: cryo-core
+    install_method: package_after_dependency_review
+    upstream_repo: "https://gitlab.com/gchojnowski/checkmysequence"
+    upstream_release_tag: "1.5.15"
+    upstream_release_date: "2026-10-14"
+    upstream_commit: "d5cff1a0569e3c49aa4af55262ce2765cd313c58"
+    upstream_paper: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9248842/"
+    license_class: open_source_bsd_3_clause
+    license_gate: runtime_dependencies_and_model_data_review
+    runpod_fit: possible
+    gpu_class: "CPU"
+    smoke_command: "checkmysequence --help"
+    runtime_artifacts: "register_validation_manifest.json, flagged_segments.tsv"
+    citation_notes: "Record map, model and sequence identities and the exact version."
+    status: watch
+    source_checked: "2026-11-13"
+    notes: "Review the selected runtime dependencies. Examine flagged segments against original density and sequence evidence before changing a register."
+  isonet2:
+    role: tomographic_map_restoration
+    image_family: cryo-core
+    install_method: source_or_package_after_dependency_review
+    upstream_repo: "https://github.com/IsoNet-cryoET/IsoNet2"
+    upstream_release_tag: "IsoNet-2.1.0"
+    upstream_release_date: "2026-10-29"
+    upstream_commit: "0311dd1ec52184a0d5e1668f792ab729de595f6d"
+    upstream_release_url: "https://github.com/IsoNet-cryoET/IsoNet2/releases/tag/IsoNet-2.1.0"
+    license_class: open_source_gplv3_artifact_terms_review
+    license_gate: source_compliance_gui_checkpoint_and_dependency_review
+    runpod_fit: possible
+    gpu_class: "CUDA GPU"
+    smoke_command: "manual: verify selected artifact, checkpoint and input layout"
+    runtime_artifacts: "restoration_manifest.json, halfmap_comparison.json"
+    citation_notes: "Record volume grids, half-set inputs and checkpoint provenance."
+    status: watch
+    source_checked: "2026-11-13"
+    notes: "Version 2.1.0 changes the default CTF path and paired-half batching. Check voxel dimensions and half-set independence. Validate added detail against original experimental evidence."
+  cryoet_ddm:
+    role: tilt_image_restoration
+    image_family: cryo-core
+    install_method: source_after_license_review
+    upstream_repo: "https://github.com/wxinsheng/CryoET-DDM"
+    upstream_commit: "0d966778d89cb2a87f7616503b38613e357f5035"
+    upstream_paper: "https://doi.org/10.1093/bioinformatics/btag824"
+    upstream_paper_date: "2026-11-12"
+    license_class: source_and_checkpoint_terms_unverified
+    license_gate: source_bundled_fidder_and_checkpoint_review
+    runpod_fit: possible
+    gpu_class: "GPU; verify selected runtime"
+    smoke_command: "manual: review source, checkpoints and bundled dependencies"
+    runtime_artifacts: "tilt_restoration_manifest.json"
+    citation_notes: "Record source, checkpoint identity and original tilt provenance."
+    status: watch
+    source_checked: "2026-11-13"
+    notes: "The accepted manuscript reports tests on three experimental datasets. The visible source predates publication. Review source, bundled dependency and checkpoint terms. Keep original tilts and a conventional reconstruction."
+  phaselp:
+    role: common_resolution_map_comparison
+    image_family: cryo-core
+    install_method: pinned_source_after_dependency_review
+    upstream_repo: "https://github.com/jianglab/phaselp"
+    upstream_commit: "f357518f290c347436ba6b01fd0bfdce2aa6a668"
+    upstream_preprint: "https://doi.org/10.64898/2026.10.30.763149"
+    source_declared_version: "1.1.1"
+    upstream_preprint_date: "2026-11-01"
+    license_class: open_source_mit
+    license_gate: review_dependency_terms
+    runpod_fit: possible
+    gpu_class: "CPU"
+    smoke_command: "manual: inspect the source options and MRC requirements"
+    runtime_artifacts: "map_transform_manifest.json"
+    citation_notes: "Record seed, filter settings, input grids and software revision."
+    status: watch
+    source_checked: "2026-11-13"
+    notes: "Ramped phase randomization supports exploratory map comparisons. Match registration, canonical MRC axes, isotropic voxels and amplitude scaling. Retain originals and label transformed outputs."
+  cctbx:
+    role: structural_data_parsing_and_validation
+    image_family: cryo-core
+    install_method: standalone_package_or_source_after_review
+    upstream_repo: "https://github.com/cctbx/cctbx_project"
+    upstream_release_tag: "v2026.10"
+    upstream_release_date: "2026-11-02"
+    upstream_commit: "41283e58bf0044182854a7f49b22c88fdc4b3cf7"
+    upstream_release_url: "https://github.com/cctbx/cctbx_project/releases/tag/v2026.10"
+    license_url: "https://github.com/cctbx/cctbx_project/blob/v2026.10/LICENSE.txt"
+    license_class: bsd_style_cctbx_terms
+    license_gate: exact_package_and_component_terms_review
+    runpod_fit: possible
+    gpu_class: "CPU"
+    smoke_command: "manual: verify selected package and mmCIF round trip"
+    runtime_artifacts: "format_roundtrip_report.json"
+    citation_notes: "Record build, input identities and validation programs."
+    status: watch
+    source_checked: "2026-11-13"
+    notes: "Version 2026.10 updates mmCIF parsing and validation code. Check occupancies, atom IDs, model numbers and anisotropic tensors on round trip. Phenix uses separate terms."
+  primum:
+    role: cryoem_rerefinement_benchmark
+    image_family: metadata
+    install_method: dataset_after_access_and_terms_review
+    upstream_preprint: "https://doi.org/10.64898/2026.10.31.763284"
+    upstream_preprint_date: "2026-11-04"
+    upstream_repo: "https://github.com/INTOSYN/primum"
+    upstream_commit: "10a9a259580753e12199ebf18ae7be50988d2ed2"
+    upstream_dataset: "https://huggingface.co/datasets/INTOSYN/primum/tree/e8adb14e5a57088feedb83f757575fe6c994b770"
+    license_class: cc_by_nc_4_0_dataset
+    license_gate: use_context_hosted_access_and_evaluator_review
+    runpod_fit: not_primary
+    gpu_class: "Varies by evaluator"
+    smoke_command: "manual: review dataset access and metric implementation"
+    runtime_artifacts: "benchmark_cohort.tsv, residue_metrics.tsv"
+    citation_notes: "Record eligibility, evaluator and dataset revision."
+    status: gated
+    source_checked: "2026-11-13"
+    notes: "The noncommercial benchmark requires manual approval. The preprint reports cases where correlation-based selection worsened agreement with a higher-resolution side-chain reference. Include an unchanged control and independent residue-level metrics."
+  cryoid2:
+    role: density_supported_protein_assignment
+    image_family: model-build
+    install_method: source_after_checkpoint_and_dependency_review
+    upstream_repo: "https://github.com/t00shadow/cryoID2"
+    upstream_commit: "b2f71f4a0353559b977a5efa93c95fe6009dab22"
+    upstream_preprint: "https://doi.org/10.64898/2026.11.03.764069"
+    upstream_preprint_date: "2026-11-04"
+    weight_source: "https://huggingface.co/cryoid2/cryoID2/tree/3ae72b857d69e16dbfecc3af875733de55ef39a7"
+    license_class: open_source_mit_published_weight_card_mit
+    license_gate: checkpoint_deserialization_dependency_and_network_use_review
+    runpod_fit: possible
+    gpu_class: "GPU; verify selected runtime"
+    smoke_command: "manual: review serialized checkpoint and search configuration"
+    runtime_artifacts: "assignment_manifest.json, candidate_rankings.tsv"
+    citation_notes: "Record map, checkpoint and database identities."
+    status: watch
+    source_checked: "2026-11-13"
+    notes: "The runtime downloads full-pickle checkpoints and may retrieve external structures. Verify digests and available isolation and data handling before use. Preserve candidate ranks for independent review."

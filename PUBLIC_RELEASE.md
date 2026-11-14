@@ -1,44 +1,40 @@
 # Public Releases
 
-Release CryoCore updates through a branch and pull request in the public
-repository. Keep its public history when adding reviewed tools, examples,
-and documentation.
-
 ## Prepare An Update
 
-1. Select the reusable source files, tests, and examples for the change.
-2. Update the tool registry and usage guides. Preserve each source-review date.
-3. Refresh bundled skill references from the public documents.
-4. Run the release checks with Gitleaks installed:
+1. Start a branch from public `main`.
+2. Review the changed files, examples, and figures. Refresh the bundled skill
+   references when their source documents change.
+3. Run the release checks with Gitleaks installed.
 
    ```bash
    make release-check REQUIRE_GITLEAKS=1
    ```
 
-5. Inspect the complete diff, including examples, images, comments, and workflow
-   artifacts. Commit the reviewed files and open a pull request.
-6. Merge after the required CI checks pass.
+4. Submit the reviewed changes in a pull request. Merge after review and the
+   required checks pass.
 
-The release check covers documentation links, contracts, tool records, tests,
-public-content checks, and secret scanning. The optional adapter CI job also
-runs MRC tests with their scientific dependencies.
+The release check validates links, contracts, tool records, tests, and
+repository content. To exercise the optional MRC adapters, install their
+dependencies in a Python 3.11 environment and run the focused tests.
 
-## Create A Versioned Release
+```bash
+python3 -m pip install numpy==1.26.4 mrcfile==1.5.4
+python3 -m pytest tests/test_em_tool_miffi_worker_v1.py \
+  tests/test_em_tool_czi_worker_v1.py tests/test_normalize_mrc_header_v1.py
+```
 
-1. Tag the reviewed public commit with a `v*` tag.
-2. Check the tagged checkout:
+## Check A Versioned Release
 
-   ```bash
-   python3 scripts/cryocore/public_release_report.py \
-     --repo-root . --publish-ready --json
-   ```
+Create a `v*` tag on the reviewed commit and check the tagged checkout.
 
-3. Push the tag and verify the release workflow. It creates a source archive,
-   checksums, and a public summary containing check results and the commit ID.
+```bash
+python3 scripts/cryocore/public_release_report.py \
+  --repo-root . --publish-ready --public-summary --json
+```
 
-Use `--public-summary` when saving a report for distribution. Full diagnostic
-reports remain local. Keep runtime data, credentials, downloaded models, and
-operator records outside release packages.
+For publication, push the tag and inspect the source archive, checksums, and
+public summary. The release workflow builds them when Actions is enabled.
 
 See the [release checklist](docs/public-switch-checklist.md) and
-[contributing guide](CONTRIBUTING.md) for individual checks.
+[contributing guide](CONTRIBUTING.md).

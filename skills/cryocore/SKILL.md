@@ -38,13 +38,9 @@ these additional references when needed:
 
 ## Freshness Check
 
-Before relying on `references/tooling-and-licensing.md`, `references/software-registry.yaml`,
-or any other posture record, check the dates. Policy docs carry `Last reviewed:`
-lines. The bundled source-backed audit is `references/toolwatch-2026-09-22.md`.
-In a full CryoCore checkout, run `make tooling-freshness-check` to confirm both
-are within the configured window (default 120 days). If either is stale, refresh through the
-`cryocore-toolwatch` skill before treating posture as current. Posture records
-age silently. Tool versions, license terms, and upstream APIs do not.
+Use the [November toolwatch](references/toolwatch-2026-11-13.md) for recent
+release changes. Check the registry entry's source date before using it.
+In a full checkout, run `make tooling-freshness-check`.
 
 ## Tool Selection And Calls
 

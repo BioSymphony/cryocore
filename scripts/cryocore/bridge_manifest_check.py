@@ -4,12 +4,17 @@
 from __future__ import annotations
 
 import argparse
-import filecmp
+import base64
+import binascii
+import gzip
+import io
 import json
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +35,40 @@ BUILDERS = [
         "manifest": "runpod/bridge-manifests/structure-jury-dual-dossier.json",
     },
 ]
+
+
+# Gzip encoders can produce different streams for the same deterministic tar.
+SOURCE_PAYLOAD = re.compile(r"""(?m)^payload = (['"])([A-Za-z0-9+/=]+)\1$""")
+MAX_SOURCE_TAR_BYTES = 2_000_000
+
+
+def manifest_contents(path: Path) -> tuple[dict[str, Any], list[bytes]]:
+    manifest = json.loads(path.read_bytes())
+    commands = manifest["startup"]["commands"]
+    source_archives = []
+
+    def collect_payload(match: re.Match[str]) -> str:
+        compressed = base64.b64decode(match[2], validate=True)
+        if len(compressed) > MAX_SOURCE_TAR_BYTES:
+            raise ValueError("compressed source bundle exceeds limit")
+        with gzip.GzipFile(fileobj=io.BytesIO(compressed)) as archive:
+            source = archive.read(MAX_SOURCE_TAR_BYTES + 1)
+        if len(source) > MAX_SOURCE_TAR_BYTES:
+            raise ValueError("expanded source bundle exceeds limit")
+        source_archives.append(source)
+        return "payload = '<source archive>'"
+
+    manifest["startup"]["commands"] = [
+        SOURCE_PAYLOAD.sub(collect_payload, command) for command in commands
+    ]
+    return manifest, source_archives
+
+
+def same_manifest(generated: Path, expected: Path) -> bool:
+    try:
+        return manifest_contents(generated) == manifest_contents(expected)
+    except (OSError, ValueError, KeyError, TypeError, EOFError, binascii.Error, zlib.error):
+        return False
 
 
 def run_builder(root: Path, builder: str, out: Path) -> tuple[bool, str]:
@@ -73,7 +112,7 @@ def check_manifests(root: Path, *, write: bool = False) -> dict[str, Any]:
                 result["error"] = "manifest missing"
                 results.append(result)
                 continue
-            fresh = filecmp.cmp(generated, expected, shallow=False)
+            fresh = same_manifest(generated, expected)
             result["fresh"] = fresh
             if not fresh and write:
                 shutil.copyfile(generated, expected)

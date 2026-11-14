@@ -13,10 +13,9 @@ Contents:
 - `entrypoints/`: public-safe runtime entrypoint scripts.
 - `templates/`: placeholder image/template posture records.
 
-Public bridge manifests are intentionally prep-only. `runpod_scope_check.py`
-also verifies that inline source bundles decode safely, public artifact servers
-serve only `runpod-execution/artifacts`, and unauthenticated workspace serving is
-not allowed.
+Public manifests prepare jobs with remote launch and HTTP inspection disabled.
+The scope check scans inline source bundles and rejects unauthenticated file
+serving. Configure authenticated artifact retrieval in the execution manifest.
 
 `bootstrap-gated-tools.sh` is a fail-closed public stub. Real gated-tool
 bootstrap belongs in an operator-owned workflow after license, credential,

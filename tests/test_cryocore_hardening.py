@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from scripts.cryocore.contract_self_check import self_check
-from scripts.cryocore.bridge_manifest_check import check_manifests
+from scripts.cryocore.bridge_manifest_check import check_manifests, same_manifest
 from scripts.cryocore.docs_link_check import run_check as docs_link_check
 from scripts.cryocore.figure_manifest_check import check_manifest
 from scripts.cryocore.goal_brief_check import validate_goal_brief
@@ -65,14 +65,17 @@ def test_runpod_scope_blocks_public_workspace_http_server() -> None:
             "read_only_monitors_allowed": True,
         },
         "runpod": {"name": "cryocore-test", "env": {}, "networkVolumeId": ""},
-        "access": {"public_services_require_auth": False},
-        "startup": {"commands": ["python3 -m http.server 8000 --bind 0.0.0.0"]},
+        "access": {"public_services_require_auth": True},
+        "startup": {
+            "commands": ["python3 -m http.server 8000"],
+            "inspection": {"http_artifact_server_port": 8000},
+        },
         "closeout": {"stop_or_delete_pod": True, "retain_pod": False},
     }
     summary = validate_bridge(data, Path("fixture.json"))
     assert summary["ok"] is False
-    assert any("public_services_require_auth=true" in error for error in summary["errors"])
-    assert any("serve runpod-execution/artifacts" in error for error in summary["errors"])
+    assert any("authenticated artifact egress" in error for error in summary["errors"])
+    assert any("startup.inspection" in error for error in summary["errors"])
 
 
 def test_runpod_reference_check_current_repo_passes() -> None:
@@ -561,3 +564,21 @@ def test_contract_self_check_rejects_dry_run_evidence_in_real_mode(tmp_path: Pat
     summary = self_check(ROOT / "runpod/launch-manifests/no-download-smoke.json", artifact_root, "real")
     assert summary["ok"] is False
     assert any("dry_run" in error for error in summary["errors"])
+
+
+
+def test_bridge_freshness_checks_source_bytes_independent_of_gzip_encoder(tmp_path: Path) -> None:
+    def write_manifest(path: Path, body: bytes, level: int) -> None:
+        payload = base64.b64encode(gzip.compress(body, compresslevel=level)).decode("ascii")
+        manifest = {"startup": {"commands": [f"payload = {payload!r}"]}}
+        path.write_text(json.dumps(manifest))
+
+    generated = tmp_path / "generated.json"
+    checked_in = tmp_path / "checked-in.json"
+    write_manifest(generated, b"source", 9)
+    write_manifest(checked_in, b"source", 1)
+    assert generated.read_bytes() != checked_in.read_bytes()
+    assert same_manifest(generated, checked_in)
+
+    write_manifest(checked_in, b"changed source", 1)
+    assert not same_manifest(generated, checked_in)

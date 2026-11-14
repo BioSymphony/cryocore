@@ -1,40 +1,12 @@
-# Recipe: Toolwatch Audit
+# Toolwatch Audit
 
-## Inputs
+1. Check the upstream release, repository, paper, and applicable terms.
+2. Record the date, exact release or revision, workflow impact, and next check
+   in a dated toolwatch note.
+3. Update the [registry](../../references/software-registry.yaml) with the
+   tool's role, dependencies, license, and expected outputs. Check code,
+   checkpoints, and datasets separately.
+4. Refresh the bundled references. Run `make registry-check skill-check docs-link-check`.
 
-- Tool name.
-- Primary sources: official docs, repository, paper, release notes, or archive
-  API docs.
-
-## Commands
-
-```bash
-make registry-check
-make public-release-report
-```
-
-## Files Produced
-
-- Updated dated toolwatch note when the audit is broad.
-- Updated `references/software-registry.yaml` only when posture is useful and
-  source-backed.
-- Updated `docs/tooling-and-licensing.md` for durable policy.
-
-## Claim Ceiling
-
-Tool posture only. Do not claim installation, license approval, performance, or
-redistribution readiness without current evidence.
-
-## Failure Handling
-
-When terms, source, weights, or redistribution are unclear, classify as `watch`
-or `gated`.
-
-## Related
-
-- [Linear template: Toolwatch Audit](../../templates/linear-toolwatch-audit.md): tracker-ready issue shape for this recipe.
-- [Toolwatch skill](../../skills/cryocore-toolwatch/SKILL.md): the skill an agent loads to run this recipe.
-- [Tooling and Licensing](../tooling-and-licensing.md): the durable posture doc that audits land in.
-- [Toolwatch To Lane Policy](../toolwatch-to-lane-policy.md): when a tool moves from watch into a lane.
-- [Software Registry](../../references/software-registry.yaml): machine-readable posture records.
-
+See the [toolwatch skill](../../skills/cryocore-toolwatch/SKILL.md) and
+[promotion criteria](../toolwatch-to-lane-policy.md).

@@ -13,7 +13,7 @@ data sources, validation services, workflow engines, or repo skills.
 - `references/AGENTS.md`
 - `references/README.md`
 - `references/tooling-and-licensing.md`
-- `references/toolwatch-2026-10-27.md`
+- `references/toolwatch-2026-11-13.md`
 - `references/software-registry.yaml`
 - `references/validation-gates.md`
 

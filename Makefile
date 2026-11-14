@@ -157,8 +157,8 @@ release-check: ci public-release-report secret-scan
 
 secret-scan:
 	@if command -v gitleaks >/dev/null 2>&1; then \
-		gitleaks detect --source . --no-banner --redact --verbose; \
-		gitleaks dir . --no-banner --redact --verbose; \
+		gitleaks git . --no-banner --redact && \
+		gitleaks dir . --no-banner --redact; \
 	elif [ "$(REQUIRE_GITLEAKS)" = "1" ]; then \
 		echo "gitleaks is required for this release gate but is not installed."; \
 		exit 1; \

@@ -1,80 +1,40 @@
 # Contributing
 
-Thanks for helping improve `cryocore`.
-
-## New here?
-
-If this is your first visit, the warmest landing pad is the [Tour](docs/tour.md).
-It walks through the repo in fifteen minutes and points to the parts you are
-most likely to extend. The [Glossary](docs/glossary.md) covers the cryo-EM
-vocabulary and CryoCore terms you will hit while reading code and docs.
-
-Good first contributions: docs polish, recipe expansion, additional public
-demo fixtures, glossary entries, and skill-pack improvements. The ground rules
-below apply to any contribution.
-
-## Ground Rules
-
-- Public-safe synthetic or public-accession examples only.
-- Do not add private biological data, generated structure archives, provider logs, credentials, or local operator notes.
-- Keep claim levels explicit.
-- Keep validators dependency-free at runtime unless an optional adapter is clearly separated.
-- Prefer compact ledgers and manifests over large generated artifacts.
-- Run `make release-check` before opening a pull request.
+Use the [tour](docs/tour.md) to inspect a local demo and the
+[validation command matrix](docs/validation-command-matrix.md) to choose checks
+for your change.
 
 ## Local Workflow
 
-```bash
-python3 -m pip install -r requirements-dev.txt
-make readonly-check
-python3 -m pytest -q
-make release-check
-```
+1. Set up the [development environment](docs/local-installation.md).
+2. Make and test your change. Keep core validators usable with the Python
+   standard library. Put extra dependencies in optional adapters and use
+   small, deterministic test fixtures.
+3. Before opening a pull request, install Gitleaks and run the release checks.
 
-Use `docs/validation-command-matrix.md` to choose a smaller check while you are
-iterating. Use `make clean` before a final public release check if you generated
-ignored runtime output.
+   ```bash
+   make release-check REQUIRE_GITLEAKS=1
+   ```
 
-## Adding A Campaign Example
+4. Review the diff for material that belongs outside the repository. Use the
+   [data policy](docs/data-policy.md) for examples, fixtures, and generated files.
 
-1. Create `examples/<campaign-id>/`.
-2. Add `campaign-manifest.json`.
-3. Add a compact target-window or input dossier.
-4. Add `stage-contract.json` if the example has long-running or GPU stages.
-5. Add a compact claim ledger or dossier manifest only when claim levels and evidence modes are clear.
-6. Add `README.md` describing scope, public data sources, and non-claims.
-7. Run `make release-check`.
+## Add An Example
 
-## Adding An Issue Pack
+Add a directory under `examples/` with a campaign manifest and a README that
+names its inputs, outputs, and evidence limits. Use a public accession or
+a small synthetic fixture. Add a stage contract for long-running or GPU work.
+See the [module catalog](docs/module-catalog.md) and
+[claim levels](docs/claim-levels.md).
 
-Issue packs should stay tracker-neutral. Use IDs like `CRYOCORE-W00` rather than private tracker IDs. A private workflow can map those IDs to Linear, GitHub Issues, or another system after public validation.
+Use tracker-neutral IDs such as `CRYOCORE-W00` in issue templates.
 
-## Adding A Skill Or Agent Prompt
+## Add A Skill
 
-1. Add or update `skills/<skill-id>/SKILL.md`.
-2. Add `skills/<skill-id>/agents/openai.yaml`.
-3. Update `skills/index.yaml`.
-4. Add a prompt fixture under `examples/agent-tasks/` when useful.
-5. Run `make skill-check` and `make release-check`.
+Add `skills/<skill-id>/SKILL.md` and `agents/openai.yaml` under the skill
+directory. Update `skills/index.yaml` and add an
+[example prompt](examples/agent-tasks/README.md) when it clarifies the workflow.
+Run `make skill-check` to verify the skill metadata.
 
-## Security Review Before PR
-
-Run:
-
-```bash
-make public-snapshot-check
-make runpod-scope-check
-make runpod-reference-check
-make tooling-freshness-check
-```
-
-Do not paste provider credentials, private repository URLs, internal machine
-paths, license acceptance records, or unpublished biological data into issues,
-PRs, docs, logs, manifests, or fixtures.
-
-## Style
-
-- ASCII text by default.
-- Stdlib-only runtime code.
-- Small, deterministic tests.
-- Warnings for guidance gaps, errors for public-safety or structural blockers.
+Use ASCII text in docs. For publication steps, see the
+[release procedure](PUBLIC_RELEASE.md).

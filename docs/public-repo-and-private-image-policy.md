@@ -39,4 +39,3 @@ make release-check
 - [License Scope](license-scope.md): the MIT-license boundary on CryoCore source.
 - [Tooling and Licensing](tooling-and-licensing.md): per-tool license posture for runtime gating.
 - [Public Switch Checklist](public-switch-checklist.md): the readiness list before a public switch.
-

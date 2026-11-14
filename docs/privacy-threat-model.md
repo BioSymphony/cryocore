@@ -34,4 +34,3 @@ license gates, or claim ledgers.
 - [Public Repo and Private Image Policy](public-repo-and-private-image-policy.md): the public source vs private runtime split.
 - [Public Switch Checklist](public-switch-checklist.md): the readiness list before a public switch.
 - [No-False-Success Hardening](no-false-success-hardening.md): the closeout discipline that catches false-success exposure.
-
