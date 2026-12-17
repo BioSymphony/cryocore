@@ -1,4 +1,4 @@
-![BioSymphony CryoCore, AI tools for cryo-EM workflows](docs/assets/cryocore-banner.jpg)
+![BioSymphony CryoCore. AI tools for cryo-EM and cryo-ET. A GroEL projection inside its blue Fourier pattern.](docs/assets/cryocore-banner.jpg)
 
 # BioSymphony CryoCore
 
